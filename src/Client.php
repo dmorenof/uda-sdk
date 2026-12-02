@@ -7,17 +7,37 @@ namespace UdaSDK;
 class Client extends \Dmorenof\SdkRuntime\ApiClient
 {
     protected const array SECURITY_SCHEMES = [
-        'APIKeyQuery' => [
-            'type' => 'apiKey',
-            'scheme' => null,
-            'location' => 'query',
-            'parameterName' => 'key',
+        'BearerToken' => [
+            'type' => 'http',
+            'scheme' => 'bearer',
+            'location' => null,
+            'parameterName' => null,
         ],
         'APIKeyHeader' => [
             'type' => 'apiKey',
             'scheme' => null,
             'location' => 'header',
             'parameterName' => 'Authorization',
+        ],
+        'ConsumerId' => [
+            'type' => 'apiKey',
+            'scheme' => null,
+            'location' => 'header',
+            'parameterName' => 'x-consumer-id',
+        ],
+        'ConsumerSecret' => [
+            'type' => 'apiKey',
+            'scheme' => null,
+            'location' => 'header',
+            'parameterName' => 'x-consumer-secret',
+        ],
+    ];
+    protected const array SERVERS = [
+        [
+            'url' => 'https://api.urbandataanalytics.com',
+        ],
+        [
+            'url' => 'https://api-pre.urbandataanalytics.com',
         ],
     ];
 
