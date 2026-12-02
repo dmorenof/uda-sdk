@@ -1,0 +1,11 @@
+<?php
+
+declare(strict_types=1);
+
+namespace UdaSDK\DTOs\IndicatorsResult;
+
+final class QueryParamsMap extends \Dmorenof\SdkRuntime\Map
+{
+    protected const string VALUE_TYPE = 'mixed';
+    protected const bool VALUE_NULLABLE = false;
+}

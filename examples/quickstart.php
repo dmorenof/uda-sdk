@@ -4,17 +4,30 @@ declare(strict_types=1);
 
 require __DIR__ . '/../vendor/autoload.php';
 
-use UdaSDK\Configuration;
-use UdaSDK\PulseAPIPROSDK;
-use UdaSDK\PathParams\Assets\Api\VVersion0\Asset\ByAssetId\IndicatorsUrlPath as IndicatorsPath;
-use UdaSDK\Assets\Api\VVersion0\Asset\ByAssetId\IndicatorsUrlPath as Indicators;
 use Dmorenof\SdkRuntime\Security\SecurityCredentials;
+use UdaSDK\Api\Backoffice\V1\CreateToken;
+use UdaSDK\Api\Integration\V3\Valuation\Simple as Valuation;
+use UdaSDK\Configuration;
+use UdaSDK\GetParams\Api\Integration\V3\Valuation\Simple as ValuationParams;
+use UdaSDK\PulseAPISDK;
 
+// 1. Access token from your consumer id and secret (valid about one hour).
 $configuration = new Configuration();
-$configuration->securityCredentials = new SecurityCredentials(['APIKeyHeader' => getenv('UDA_API_KEY') ?: '']);
-PulseAPIPROSDK::configure($configuration);
+$configuration->securityCredentials = new SecurityCredentials([
+    'ConsumerId' => getenv('UDA_CONSUMER_ID') ?: '',
+    'ConsumerSecret' => getenv('UDA_CONSUMER_SECRET') ?: '',
+]);
+PulseAPISDK::configure($configuration);
+$token = CreateToken::post();
 
-// GET /assets/api/v1.0/asset/A-7/indicators/period/2024%20Q1
-$indicators = Indicators::get(new IndicatorsPath((object) ['version' => '1', 'asset_id' => 'A-7', 'url_path' => '/period/2024 Q1']));
+// 2. Value an asset with it.
+$configuration->securityCredentials = new SecurityCredentials(['BearerToken' => (string) $token->access_token]);
+PulseAPISDK::configure($configuration);
 
-echo json_encode($indicators), "\n";
+$params = new ValuationParams();
+$params->address = 'CALLE HUESCA 27, MADRID';
+$params->area = 100;
+$params->rooms = 3;
+$valuation = Valuation::get($params);
+
+echo json_encode($valuation), "\n";

@@ -1,0 +1,3760 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Pulse API",
+    "version": "2026-12-02",
+    "description": "Accumin Intelligence (uDA) Pulse API. Rebuilt from the per-endpoint OpenAPI fragments published at https://docs.urbandataanalytics.com (Apidog) on 2026-12-02. Response schemas marked \"Inferred\" come from documented examples, not from the provider. Security schemes are added from the Getting Started guide: the fragments declare none."
+  },
+  "servers": [
+    {
+      "url": "https://api.urbandataanalytics.com",
+      "description": "PRO"
+    },
+    {
+      "url": "https://api-pre.urbandataanalytics.com",
+      "description": "PRE/UAT"
+    }
+  ],
+  "security": [
+    {
+      "BearerToken": []
+    },
+    {
+      "APIKeyHeader": []
+    }
+  ],
+  "paths": {
+    "/api/backoffice/v1/create-token": {
+      "post": {
+        "summary": "Generate Access Token",
+        "description": "Generate a session token with provided scopes, restricted to the user's permissions.",
+        "operationId": "generate_access_token_api_backoffice_v1_create_token_post",
+        "tags": [
+          "Authentication"
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TokenResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDetail"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "ConsumerId": [],
+            "ConsumerSecret": []
+          },
+          {
+            "APIKeyHeader": []
+          }
+        ]
+      }
+    },
+    "/api/backoffice/v1/refresh-token": {
+      "post": {
+        "summary": "Generate Refresh Token",
+        "description": "Generate a new session token with original scopes.",
+        "operationId": "generate_refresh_token_api_backoffice_v1_refresh_token_post",
+        "tags": [
+          "Authentication"
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TokenResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDetail"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "ConsumerId": [],
+            "ConsumerSecret": []
+          },
+          {
+            "APIKeyHeader": []
+          }
+        ]
+      }
+    },
+    "/api/backoffice/v1/users/rotate-key": {
+      "post": {
+        "summary": "Rotate Key (User)",
+        "description": "Generates a new master API Key and invalidates the old one.",
+        "operationId": "rotate_key_master_api_backoffice_v1_users_rotate_key_post",
+        "tags": [
+          "Authorization"
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/backoffice/v1/app/create": {
+      "post": {
+        "summary": "Register Application",
+        "description": "Creates an application (consumer). A verification e-mail is sent; the consumer secret is shown once when the link is followed.",
+        "operationId": "register_application_api_backoffice_v1_app_create_post",
+        "tags": [
+          "Authorization"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ApplicationCreate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApplicationCreated"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/backoffice/v1/app/list": {
+      "get": {
+        "summary": "List (Application)",
+        "operationId": "list_applications_api_backoffice_v1_app_list_get",
+        "tags": [
+          "Authorization"
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Application"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/backoffice/v1/app/rotate-secret": {
+      "post": {
+        "summary": "Rotate Key (Application)",
+        "operationId": "rotate_key_app_api_backoffice_v1_app_rotate_secret_post",
+        "tags": [
+          "Authorization"
+        ],
+        "parameters": [
+          {
+            "name": "consumer_id",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Consumer Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/backoffice/v1/app/revoke": {
+      "post": {
+        "summary": "Revoke Key (Application)",
+        "operationId": "rotate_key_app_api_backoffice_v1_app_revoke_post",
+        "tags": [
+          "Authorization"
+        ],
+        "parameters": [
+          {
+            "name": "consumer_id",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Consumer Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/backoffice/v1/app/activate": {
+      "post": {
+        "summary": "Activate Key (Application)",
+        "operationId": "activate_key_app_api_backoffice_v1_app_activate_post",
+        "tags": [
+          "Authorization"
+        ],
+        "parameters": [
+          {
+            "name": "consumer_id",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Consumer Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/backoffice/v1/usage/limits": {
+      "get": {
+        "summary": "Check limits",
+        "description": "Retrieves the usage limits and quotas configured for the current account or organization.",
+        "operationId": "get_limits_api_backoffice_v1_usage_limits_get",
+        "tags": [
+          "Usage"
+        ],
+        "parameters": [
+          {
+            "name": "window",
+            "in": "query",
+            "description": "Temporality to check: a number plus 'm' (minutes), 'h' (hours), 'd' (days) or 'M' (months), for instance 3M.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/UsageLimit"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDetail"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/backoffice/v1/usage/{interval}/{entity}": {
+      "get": {
+        "summary": "Check usage",
+        "description": "Returns aggregated usage statistics for a given time interval and entity type.",
+        "operationId": "get_usage_api_backoffice_v1_usage__interval___entity__get",
+        "tags": [
+          "Usage"
+        ],
+        "parameters": [
+          {
+            "name": "interval",
+            "in": "path",
+            "description": "Aggregation temporal buckets",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "minute",
+                "day",
+                "month",
+                "year"
+              ],
+              "title": "Interval"
+            }
+          },
+          {
+            "name": "entity",
+            "in": "path",
+            "description": "Type of users (for instance company or user)",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Entity"
+            }
+          },
+          {
+            "name": "email",
+            "in": "query",
+            "description": "User's email",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "window",
+            "in": "query",
+            "description": "Temporality to check: a number plus 'm', 'h', 'd' or 'M', for instance 1M.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "endpoint",
+            "in": "query",
+            "description": "Endpoint",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "success",
+            "in": "query",
+            "description": "Retrieve only successful requests",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/UsageRecord"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDetail"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/integration/v3/valuation/simple": {
+      "get": {
+        "summary": "Valuation",
+        "description": "Assesses the value of a property. The valuation aggregates two models:\nECO (comparables of the zone) and ML (machine learning on the asset's\nfeatures). Each model is rated from 1 (low reliability) to 4 (high\nreliability).",
+        "operationId": "valuation_simple_api_integration_v3_valuation_simple_get",
+        "tags": [
+          "Valuation"
+        ],
+        "parameters": [
+          {
+            "name": "price_basis",
+            "in": "query",
+            "description": "Valuation basis price",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "asking",
+                "closing"
+              ],
+              "default": "closing"
+            }
+          },
+          {
+            "name": "country",
+            "in": "query",
+            "description": "Country code (ISO 3166)",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "area",
+            "in": "query",
+            "description": "Plot area in square meters",
+            "required": false,
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "operation",
+            "in": "query",
+            "description": "Operation type (0 rent, 1 sale)",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 1
+            }
+          },
+          {
+            "name": "typology_type",
+            "in": "query",
+            "description": "Typology type enum",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "property_type",
+            "in": "query",
+            "description": "Property type enum",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "construction_type",
+            "in": "query",
+            "description": "Construction type enum",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "build_status",
+            "in": "query",
+            "description": "Build status enum",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 1
+            }
+          },
+          {
+            "name": "lat",
+            "in": "query",
+            "description": "Latitude (WGS84)",
+            "required": false,
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "lon",
+            "in": "query",
+            "description": "Longitude (WGS84)",
+            "required": false,
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "address",
+            "in": "query",
+            "description": "Asset's address. Ignored if lat/lon are provided.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "floor",
+            "in": "query",
+            "description": "Floor",
+            "required": false,
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "rooms",
+            "in": "query",
+            "description": "Number of bedrooms",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "nbaths",
+            "in": "query",
+            "description": "Number of complete bathrooms",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "has_pool",
+            "in": "query",
+            "description": "1 yes, 0 no",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 0
+            }
+          },
+          {
+            "name": "is_exterior",
+            "in": "query",
+            "description": "1 yes, 0 no",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 1
+            }
+          },
+          {
+            "name": "has_garage",
+            "in": "query",
+            "description": "1 yes, 0 no",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 0
+            }
+          },
+          {
+            "name": "has_terrace",
+            "in": "query",
+            "description": "1 yes, 0 no",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 0
+            }
+          },
+          {
+            "name": "has_storage",
+            "in": "query",
+            "description": "1 yes, 0 no",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 0
+            }
+          },
+          {
+            "name": "has_elevator",
+            "in": "query",
+            "description": "1 yes, 0 no",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 1
+            }
+          },
+          {
+            "name": "has_air_conditioner",
+            "in": "query",
+            "description": "1 yes, 0 no",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 0
+            }
+          },
+          {
+            "name": "reference",
+            "in": "query",
+            "description": "Cadastral reference (Spanish assets only)",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValuationResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDetail"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Content",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDetail"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/integration/v2/indicators/basic": {
+      "get": {
+        "summary": "Indicators",
+        "description": "Returns market indicators by boundary, period (YYYYQQ), operation, area\ncategory, typology, subtypology and construction type.",
+        "operationId": "get_basic_api_integration_v2_indicators_basic_get",
+        "tags": [
+          "Indicators"
+        ],
+        "parameters": [
+          {
+            "name": "lat",
+            "in": "query",
+            "description": "Latitude (WGS84)",
+            "required": false,
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "lon",
+            "in": "query",
+            "description": "Longitude (WGS84)",
+            "required": false,
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "address",
+            "in": "query",
+            "description": "Asset's address. Ignored if lat/lon are provided.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "resolution",
+            "in": "query",
+            "description": "Geographic resolution level (boundary type enum)",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "geometry",
+            "in": "query",
+            "description": "Include boundary shapes",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false
+            }
+          },
+          {
+            "name": "period_code",
+            "in": "query",
+            "description": "Period as YYYYQQ (for instance 2024Q4)",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "start_date",
+            "in": "query",
+            "description": "Start date YYYY-MM-DD",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "end_date",
+            "in": "query",
+            "description": "End date YYYY-MM-DD",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "operation",
+            "in": "query",
+            "description": "Operation type enum",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 1
+            }
+          },
+          {
+            "name": "category",
+            "in": "query",
+            "description": "Area category enum",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 0
+            }
+          },
+          {
+            "name": "typology_type",
+            "in": "query",
+            "description": "Typology type enum",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 1
+            }
+          },
+          {
+            "name": "subtypology_type",
+            "in": "query",
+            "description": "Subtypology type enum",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 0
+            }
+          },
+          {
+            "name": "property_type",
+            "in": "query",
+            "description": "Property type enum",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "construction_type",
+            "in": "query",
+            "description": "Construction type enum",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 2
+            }
+          },
+          {
+            "name": "sort_by",
+            "in": "query",
+            "description": "Feature to sort by",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "period_code"
+            }
+          },
+          {
+            "name": "ascending",
+            "in": "query",
+            "description": "Sort direction",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 1
+            }
+          },
+          {
+            "name": "page_num",
+            "in": "query",
+            "description": "Page number",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 1
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "description": "Elements to retrieve",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/IndicatorsResult"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Content",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDetail"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/integration/v1/mortgage/basic": {
+      "get": {
+        "summary": "Pre-approval",
+        "description": "KPIs and property data for a cadastral reference, to evaluate whether\nthe asset meets the criteria for preliminary mortgage approval.",
+        "operationId": "get_mortgage_basic_api_integration_v1_mortgage_basic_get",
+        "tags": [
+          "Mortgage"
+        ],
+        "parameters": [
+          {
+            "name": "reference",
+            "in": "query",
+            "description": "Cadastral reference",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MortgagePreApproval"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Wrong cadastral reference",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDetail"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/integration/v2/cadastral/reference": {
+      "get": {
+        "summary": "Cadastral by Reference",
+        "description": "Detailed information about a cadastral reference.",
+        "operationId": "get_cadastral_api_integration_v2_cadastral_reference_get",
+        "tags": [
+          "Cadastral"
+        ],
+        "parameters": [
+          {
+            "name": "reference",
+            "in": "query",
+            "required": true,
+            "description": "Cadastral reference (Spain)",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CadastralOutput"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDetail"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/integration/v2/cadastral/advanced": {
+      "get": {
+        "summary": "Advanced cadastral search",
+        "description": "Comprehensive property data for a cadastral reference, including estimated sale and rent valuations.",
+        "operationId": "query_cadastral_api_integration_v2_cadastral_advanced_get",
+        "tags": [
+          "Cadastral"
+        ],
+        "parameters": [
+          {
+            "name": "reference",
+            "in": "query",
+            "required": true,
+            "description": "Cadastral reference (Spain)",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CadastralAdvancedOutput"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Wrong id",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Content",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Request limit exceeded",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/integration/v2/comparables/search/basic": {
+      "get": {
+        "summary": "Search comparables",
+        "description": "Searches comparable assets by filters, for valuation, benchmarking or market analysis.",
+        "operationId": "query_basic_api_integration_v2_comparables_search_basic_get",
+        "tags": [
+          "Comparables"
+        ],
+        "parameters": [
+          {
+            "name": "id_uda",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Accumin Id"
+          },
+          {
+            "name": "asset_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            },
+            "description": "Asset Id (<SOURCE_ID>-<PORTAL_ID>)"
+          },
+          {
+            "name": "is_active",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            },
+            "description": "Whether it is published/unpublished"
+          },
+          {
+            "name": "comparison_type",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "0,1"
+            },
+            "description": "Comparison type enum values, comma separated"
+          },
+          {
+            "name": "operation_type_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 1
+            },
+            "description": "Operation type enum"
+          },
+          {
+            "name": "typology_type_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            },
+            "description": "Typology type enum"
+          },
+          {
+            "name": "property_type_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Property type enum"
+          },
+          {
+            "name": "build_status_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Build status enum"
+          },
+          {
+            "name": "dates_range",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Dates range, format %Y-%m-%d"
+          },
+          {
+            "name": "construction_year",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Construction year range"
+          },
+          {
+            "name": "area",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Area range in square meters"
+          },
+          {
+            "name": "source_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Source id"
+          },
+          {
+            "name": "price",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Price range"
+          },
+          {
+            "name": "include_duplicates",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 0
+            },
+            "description": "1=yes or 0=no"
+          },
+          {
+            "name": "lat",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "number"
+            },
+            "description": "Latitude (WGS84)"
+          },
+          {
+            "name": "lon",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "number"
+            },
+            "description": "Longitude (WGS84)"
+          },
+          {
+            "name": "address",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Asset's address. Ignored if lat/lon are provided"
+          },
+          {
+            "name": "distance",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            },
+            "description": "Distance"
+          },
+          {
+            "name": "sort_by",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Feature to sort by"
+          },
+          {
+            "name": "ascending",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 1
+            },
+            "description": "Sort direction"
+          },
+          {
+            "name": "page_num",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 1
+            },
+            "description": "Page number"
+          },
+          {
+            "name": "output",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "json"
+            },
+            "description": "Output type (json, csv, xml...)"
+          },
+          {
+            "name": "distribution_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "n_baths",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Number of complete bathrooms"
+          },
+          {
+            "name": "n_rooms",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Number of bedrooms"
+          },
+          {
+            "name": "garage",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            },
+            "description": "1=yes or 0=no"
+          },
+          {
+            "name": "outside",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            },
+            "description": "1=yes or 0=no"
+          },
+          {
+            "name": "has_elevator",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            },
+            "description": "1=yes or 0=no"
+          },
+          {
+            "name": "has_terrace",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            },
+            "description": "1=yes or 0=no"
+          },
+          {
+            "name": "has_pool",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            },
+            "description": "1=yes or 0=no"
+          },
+          {
+            "name": "has_air_conditioner",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            },
+            "description": "1=yes or 0=no"
+          },
+          {
+            "name": "has_smoke_outlet",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            },
+            "description": "1=yes or 0=no"
+          },
+          {
+            "name": "has_heating",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            },
+            "description": "1=yes or 0=no"
+          },
+          {
+            "name": "has_kitchen",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            },
+            "description": "1=yes or 0=no"
+          },
+          {
+            "name": "has_storefront",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            },
+            "description": "1=yes or 0=no"
+          },
+          {
+            "name": "has_storage",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            },
+            "description": "1=yes or 0=no"
+          },
+          {
+            "name": "has_bathroom",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            },
+            "description": "1=yes or 0=no"
+          },
+          {
+            "name": "has_facade",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            },
+            "description": "1=yes or 0=no"
+          },
+          {
+            "name": "has_warehouse",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            },
+            "description": "1=yes or 0=no"
+          },
+          {
+            "name": "has_security",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            },
+            "description": "1=yes or 0=no"
+          },
+          {
+            "name": "is_exterior",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            },
+            "description": "1=yes or 0=no"
+          },
+          {
+            "name": "has_loading_dock",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            },
+            "description": "1=yes or 0=no"
+          },
+          {
+            "name": "has_automatic_door",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            },
+            "description": "1=yes or 0=no"
+          },
+          {
+            "name": "flag_potencial_promotion",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            },
+            "description": "1=yes or 0=no"
+          },
+          {
+            "name": "has_access_24h",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            },
+            "description": "1=yes or 0=no"
+          },
+          {
+            "name": "floor",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Floor"
+          },
+          {
+            "name": "cadastral_ref",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            },
+            "description": "Cadastral reference (documented as integer)"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ComparablesResultsBasic"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDetail"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/integration/v1/comparables/search/transactions": {
+      "get": {
+        "summary": "Search comparables (Transactions)",
+        "description": "Searches closed transactions as comparables. The documentation also declares an optional JSON body on this GET, left out here.",
+        "operationId": "query_transactions_api_integration_v1_comparables_search_transactions_get",
+        "tags": [
+          "Comparables"
+        ],
+        "parameters": [
+          {
+            "name": "id_uda",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          {
+            "name": "is_active",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            }
+          },
+          {
+            "name": "comparison_type",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "default": "0,1"
+            }
+          },
+          {
+            "name": "operation_type_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 1
+            }
+          },
+          {
+            "name": "typology_type_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            }
+          },
+          {
+            "name": "property_type_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          {
+            "name": "build_status_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          {
+            "name": "dates_range",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          {
+            "name": "construction_year",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          {
+            "name": "area",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          {
+            "name": "source_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          {
+            "name": "id_admin5",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            }
+          },
+          {
+            "name": "price",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          {
+            "name": "include_duplicates",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "default": 0
+            }
+          },
+          {
+            "name": "lat",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": [
+                "number",
+                "null"
+              ]
+            }
+          },
+          {
+            "name": "lon",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": [
+                "number",
+                "null"
+              ]
+            }
+          },
+          {
+            "name": "address",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          {
+            "name": "distance",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            }
+          },
+          {
+            "name": "sort_by",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          {
+            "name": "ascending",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 1
+            }
+          },
+          {
+            "name": "page_num",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 1
+            }
+          },
+          {
+            "name": "output",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "json"
+            }
+          },
+          {
+            "name": "distribution_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          {
+            "name": "n_baths",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          {
+            "name": "n_rooms",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          {
+            "name": "garage",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            }
+          },
+          {
+            "name": "outside",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            }
+          },
+          {
+            "name": "has_elevator",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            }
+          },
+          {
+            "name": "has_terrace",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            }
+          },
+          {
+            "name": "has_pool",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            }
+          },
+          {
+            "name": "has_air_conditioner",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            }
+          },
+          {
+            "name": "has_smoke_outlet",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            }
+          },
+          {
+            "name": "has_heating",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            }
+          },
+          {
+            "name": "has_kitchen",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            }
+          },
+          {
+            "name": "has_storefront",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            }
+          },
+          {
+            "name": "has_storage",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            }
+          },
+          {
+            "name": "has_bathroom",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            }
+          },
+          {
+            "name": "has_facade",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            }
+          },
+          {
+            "name": "has_warehouse",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            }
+          },
+          {
+            "name": "has_security",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            }
+          },
+          {
+            "name": "is_exterior",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            }
+          },
+          {
+            "name": "has_loading_dock",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            }
+          },
+          {
+            "name": "has_automatic_door",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            }
+          },
+          {
+            "name": "flag_potencial_promotion",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            }
+          },
+          {
+            "name": "has_access_24h",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            }
+          },
+          {
+            "name": "floor",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          {
+            "name": "target_area",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            }
+          },
+          {
+            "name": "target_baths",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            }
+          },
+          {
+            "name": "target_rooms",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            }
+          },
+          {
+            "name": "target_property_type",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            }
+          },
+          {
+            "name": "target_build_status",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            }
+          },
+          {
+            "name": "target_floor",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": [
+                "number",
+                "null"
+              ]
+            }
+          },
+          {
+            "name": "cadastral_ref",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          {
+            "name": "asset_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          {
+            "name": "target_has_elevator",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            }
+          },
+          {
+            "name": "target_has_storage",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            }
+          },
+          {
+            "name": "target_has_terrace",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            }
+          },
+          {
+            "name": "target_has_air_conditioner",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            }
+          },
+          {
+            "name": "target_has_garage",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            }
+          },
+          {
+            "name": "target_has_pool",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            }
+          },
+          {
+            "name": "target_is_exterior",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            }
+          },
+          {
+            "name": "similarity",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            }
+          },
+          {
+            "name": "gross_yield_asking_price",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          {
+            "name": "gross_yield_estimated_price",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          {
+            "name": "price_gap",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          {
+            "name": "closing_match_score",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ComparablesResultsBasic"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "TokenResponse": {
+        "type": "object",
+        "properties": {
+          "access_token": {
+            "type": "string"
+          },
+          "refresh_token": {
+            "type": "string"
+          },
+          "token_type": {
+            "type": "string"
+          },
+          "expires_in": {
+            "type": "integer"
+          }
+        }
+      },
+      "ErrorDetail": {
+        "type": "object",
+        "properties": {
+          "detail": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "detail"
+        ]
+      },
+      "ApplicationCreate": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "name"
+        ]
+      },
+      "ApplicationCreated": {
+        "type": "object",
+        "properties": {
+          "message": {
+            "type": "string"
+          },
+          "consumer_id": {
+            "type": "string"
+          },
+          "verified": {
+            "type": "boolean"
+          }
+        }
+      },
+      "Application": {
+        "type": "object",
+        "properties": {
+          "consumer_id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "description": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "created_at": {
+            "type": "string"
+          },
+          "is_verified": {
+            "type": "boolean"
+          },
+          "is_revoked": {
+            "type": "boolean"
+          }
+        }
+      },
+      "UsageLimit": {
+        "type": "object",
+        "properties": {
+          "interval": {
+            "type": "string"
+          },
+          "endpoint": {
+            "type": "string"
+          },
+          "success": {
+            "type": "integer"
+          },
+          "start_time": {
+            "type": "string"
+          },
+          "company": {
+            "type": "string"
+          },
+          "request_count": {
+            "type": "integer"
+          },
+          "duration_avg": {
+            "type": "number"
+          },
+          "duration_sum": {
+            "type": "number"
+          },
+          "limit": {
+            "type": "integer"
+          },
+          "usage": {
+            "type": "number"
+          }
+        }
+      },
+      "UsageRecord": {
+        "type": "object",
+        "properties": {
+          "interval": {
+            "type": "string"
+          },
+          "endpoint": {
+            "type": "string"
+          },
+          "success": {
+            "type": "integer"
+          },
+          "start_time": {
+            "type": "string"
+          },
+          "company": {
+            "type": "string"
+          },
+          "user": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "request_count": {
+            "type": "integer"
+          },
+          "duration_avg": {
+            "type": "number"
+          },
+          "duration_sum": {
+            "type": "number"
+          }
+        }
+      },
+      "HTTPValidationError": {
+        "type": "object",
+        "title": "HTTPValidationError",
+        "properties": {
+          "detail": {
+            "type": "array",
+            "title": "Detail",
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            }
+          }
+        }
+      },
+      "ValidationError": {
+        "type": "object",
+        "title": "ValidationError",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "properties": {
+          "loc": {
+            "type": "array",
+            "title": "Location",
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            }
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          }
+        }
+      },
+      "ValuationResult": {
+        "type": "object",
+        "properties": {
+          "method": {
+            "type": "string"
+          },
+          "avm_value": {
+            "type": "number"
+          },
+          "avm_value_pm2": {
+            "type": "number"
+          },
+          "comparables": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": true
+            }
+          },
+          "asset": {
+            "type": "object",
+            "additionalProperties": true
+          },
+          "execution_ts": {
+            "type": "number"
+          },
+          "version": {
+            "type": "string"
+          }
+        }
+      },
+      "Pagination": {
+        "type": "object",
+        "required": [
+          "num_results",
+          "page_current",
+          "total_count",
+          "page_count"
+        ],
+        "properties": {
+          "num_results": {
+            "type": "integer"
+          },
+          "page_current": {
+            "type": "integer"
+          },
+          "total_count": {
+            "type": "integer"
+          },
+          "page_count": {
+            "type": "integer"
+          }
+        }
+      },
+      "IndicatorRow": {
+        "type": "object",
+        "description": "Inferred from the documented example; more output_* fields may appear.",
+        "additionalProperties": true,
+        "properties": {
+          "_id": {
+            "type": "string"
+          },
+          "boundary_id": {
+            "type": "integer"
+          },
+          "boundary_name": {
+            "type": "string"
+          },
+          "boundary_type": {
+            "type": "integer"
+          },
+          "boundary_admin": {
+            "type": "string"
+          },
+          "category_id": {
+            "type": "integer"
+          },
+          "construction_type": {
+            "type": "integer"
+          },
+          "operation": {
+            "type": "integer"
+          },
+          "period_code": {
+            "type": "string"
+          },
+          "output_absorption": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "output_absorption_4q": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "output_pricemean": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "output_priceunit": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "output_priceunit_official": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "output_units": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "geometry": {}
+        }
+      },
+      "IndicatorsResult": {
+        "type": "object",
+        "properties": {
+          "query_params": {
+            "type": "object",
+            "additionalProperties": true
+          },
+          "results": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/IndicatorRow"
+            }
+          },
+          "message": {
+            "type": "string"
+          },
+          "pagination": {
+            "$ref": "#/components/schemas/Pagination"
+          },
+          "code": {
+            "type": "integer"
+          },
+          "features": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "AdminValues": {
+        "type": "object",
+        "properties": {
+          "admin1_value": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "admin3_value": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "admin4_value": {
+            "type": [
+              "number",
+              "null"
+            ]
+          }
+        }
+      },
+      "MortgagePreApproval": {
+        "type": "object",
+        "description": "Inferred from the documented example.",
+        "properties": {
+          "avm": {
+            "type": "object",
+            "properties": {
+              "ticket_value": {
+                "type": "number"
+              },
+              "sqm_value": {
+                "type": "number"
+              },
+              "confidence_score": {
+                "type": "integer"
+              },
+              "sqm_p100": {
+                "type": "number"
+              },
+              "sqm_p90": {
+                "type": "number"
+              },
+              "sqm_p80": {
+                "type": "number"
+              },
+              "sqm_p70": {
+                "type": "number"
+              },
+              "sqm_p60": {
+                "type": "number"
+              },
+              "sqm_p50": {
+                "type": "number"
+              },
+              "sqm_p40": {
+                "type": "number"
+              },
+              "sqm_p30": {
+                "type": "number"
+              },
+              "sqm_p20": {
+                "type": "number"
+              },
+              "sqm_p10": {
+                "type": "number"
+              },
+              "sqm_p0": {
+                "type": "number"
+              }
+            }
+          },
+          "cee": {
+            "type": "object",
+            "properties": {
+              "flag_cee": {
+                "type": "boolean"
+              },
+              "emissions_rating": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "consume_rating": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            }
+          },
+          "risks": {
+            "type": "object",
+            "description": "Climate risk scores by family (wind, water, heat, soil); each value is a level.",
+            "additionalProperties": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "integer"
+              }
+            }
+          },
+          "kpis": {
+            "type": "object",
+            "properties": {
+              "liquidity_4q": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "output_price_1yoy": {
+                "$ref": "#/components/schemas/AdminValues"
+              },
+              "output_price_3yoy": {
+                "$ref": "#/components/schemas/AdminValues"
+              },
+              "output_price_5yoy": {
+                "$ref": "#/components/schemas/AdminValues"
+              },
+              "output_price_10yoy": {
+                "$ref": "#/components/schemas/AdminValues"
+              }
+            }
+          }
+        }
+      },
+      "CadastralOutput": {
+        "type": "object",
+        "required": [
+          "cadastral_reference"
+        ],
+        "properties": {
+          "cadastral_reference": {
+            "type": "string",
+            "description": "Official cadastral reference"
+          },
+          "nombre_municipio": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Name of the municipality"
+          },
+          "address_": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Asset's address."
+          },
+          "id_address_": {
+            "type": [
+              "string",
+              "integer",
+              "null"
+            ],
+            "description": "Internal ID assigned to the address"
+          },
+          "id_address_portal": {
+            "type": [
+              "string",
+              "integer",
+              "null"
+            ],
+            "description": "Internal ID assigned to the portal address"
+          },
+          "portal_completo": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Complete portal address"
+          },
+          "valuation_sale": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Estimated market valuation for sale"
+          },
+          "valuation_rent": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Estimated market valuation for rent"
+          },
+          "clave_uso": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Internal ID assigned based on the immovable asset's usage type."
+          },
+          "admin6_name": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Name of the census track"
+          }
+        }
+      },
+      "CadastralAdvancedOutput": {
+        "type": "object",
+        "required": [
+          "cadastral_reference"
+        ],
+        "properties": {
+          "cadastral_reference": {
+            "type": "string",
+            "description": "Official cadastral reference"
+          },
+          "uri_storage": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "URI linking to the image of the façade of the immovable asset."
+          },
+          "valuation_sale": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Estimated market valuation for sale"
+          },
+          "valuation_rent": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Estimated market valuation for rent"
+          },
+          "typology_type": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "Typology type enum"
+          },
+          "property_type": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "Property type enum"
+          },
+          "address": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Asset's address."
+          },
+          "floor": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Floor"
+          },
+          "n_floors": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Number of total floors in the building."
+          },
+          "n_rooms": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "Number of bedrooms"
+          },
+          "n_baths": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "Number of complete bathrooms"
+          },
+          "has_pool": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "1 = Yes, 0 = No"
+          },
+          "has_elevator": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "1 = Yes, 0 = No"
+          },
+          "area_almacen": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Storage area (m²)"
+          },
+          "area_elementos_comunes": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Common elements area (m²)"
+          },
+          "area_otros": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Other uses area (m²)"
+          },
+          "area_parking": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Parking area (m²)"
+          },
+          "area_total_con_elementos_comunes": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Total area including common elements (m²)"
+          },
+          "area_uso": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Usable area (m²)"
+          },
+          "area_vivienda": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Residential area (m²)"
+          },
+          "parcel_area": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Parcel area (m²)"
+          },
+          "year_built": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "Construction year"
+          },
+          "year_refurbishment": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "Refurbishment year"
+          },
+          "admin1_id": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "Autonomous community ID"
+          },
+          "admin1_name": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Autonomous community name"
+          },
+          "admin2_id": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "Province ID"
+          },
+          "admin2_name": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Province name"
+          },
+          "admin3_id": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "Municipality ID"
+          },
+          "admin3_name": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Municipality name"
+          },
+          "perc_access_transportation": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "Transportation accessibility score [0-5]"
+          },
+          "perc_access_educational_uni": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "Educational accessibility score [0-5]"
+          },
+          "perc_access_leisure": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "Leisure accessibility score [0-5]"
+          },
+          "perc_access_sports": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "Sports accessibility score [0-5]"
+          }
+        }
+      },
+      "ComparablesResultsBasic": {
+        "type": "object",
+        "required": [
+          "query_params",
+          "query_asset",
+          "message",
+          "pagination",
+          "code"
+        ],
+        "properties": {
+          "query_params": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "additionalProperties": true
+          },
+          "query_asset": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "additionalProperties": true
+          },
+          "results": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/ComparableBasic"
+            },
+            "default": []
+          },
+          "message": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "pagination": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Pagination"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "code": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          }
+        }
+      },
+      "ComparableBasic": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": [
+              "string",
+              "integer",
+              "null"
+            ]
+          },
+          "title": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "is_active": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "action_id": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "action_name": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "usage_id": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "usage_name": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "comparison_type": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "operation_type_id": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "operation_type_name": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "property_type_id": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "property_type_name": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "subtypology_name": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "subtypology_type_id": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "typology_type_id": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "typology_type_name": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "construction_type_id": {
+            "anyOf": [
+              {
+                "type": "object"
+              },
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "construction_type_name": {
+            "anyOf": [
+              {
+                "type": "object"
+              },
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "build_status_id": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "build_status_name": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "last_price": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "last_pm2": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "address": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "location": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Coordinates"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "lat": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "lon": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "distance": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "is_input": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "similarity": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "score": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "additionalProperties": true
+          },
+          "date_in": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date"
+          },
+          "date_out": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date"
+          },
+          "first_date_origin": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date"
+          },
+          "updated_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date"
+          },
+          "date_diff": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "has_air_conditioner": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "has_common_areas": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "has_elevator": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "has_garage": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "has_garage_in_price": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "has_gym": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "has_pool": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "has_racket_court": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "has_security": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "has_storage": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "has_terrace": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "furnished": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "is_exterior": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "is_agency": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "is_bank": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "is_coop": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "is_short_rent": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "is_vpo": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "is_comparable": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "default": 1
+          },
+          "cat_area": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "category_id": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "n_rooms": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "n_baths": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "area": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "construction_year": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "floor": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "is_accurate_address": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "admin0": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "admin1": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "admin2": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "admin3": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "admin4": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "admin5": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "admin6": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "id_admin0": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "id_admin1": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "id_admin2": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "id_admin3": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "id_admin4": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "id_admin5": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "id_admin6": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "postal_code": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "geohash7": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "first_price": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "first_pm2": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "last_price_pm2_with_correction": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "last_price_with_correction": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "contact_url": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "retail_listing": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "vendor_asset_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "vendor_type": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "url": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      },
+      "Coordinates": {
+        "type": "object",
+        "properties": {
+          "coordinates": {
+            "anyOf": [
+              {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                }
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "type": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      }
+    },
+    "securitySchemes": {
+      "BearerToken": {
+        "type": "http",
+        "scheme": "bearer",
+        "description": "Access token from POST /api/backoffice/v1/create-token (expires in about 1 hour)."
+      },
+      "APIKeyHeader": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "Authorization",
+        "description": "Master API key sent as is in the Authorization header (not recommended in production)."
+      },
+      "ConsumerId": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "x-consumer-id"
+      },
+      "ConsumerSecret": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "x-consumer-secret"
+      }
+    }
+  }
+}
