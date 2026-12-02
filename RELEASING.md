@@ -1,6 +1,6 @@
 # Releasing uDA Pulse SDK
 
-**Status:** first version `0.1.0` (the root `VERSION` file).
+**Status:** version `0.2.0` (the root `VERSION` file).
 
 - Package: https://packagist.org/packages/dmorenof/uda-sdk (to be created when the first release is confirmed)
 - Default branch: `master` (to be protected, with the required checks `test` and `validate`)
