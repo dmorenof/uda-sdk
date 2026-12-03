@@ -1,6 +1,6 @@
 {
     "name": "dmorenof/uda-sdk",
-    "description": "Unofficial PHP SDK for the Urban Data Analytics (uDA) Pulse API (assets, portfolios, indicators, valuation and forecasts).",
+    "description": "Unofficial PHP SDK for the Urban Data Analytics (uDA) / Accumin Intelligence Pulse API (valuation, indicators, cadastre, comparables, mortgage pre-approval).",
     "type": "library",
     "license": "MIT",
     "homepage": "https://github.com/dmorenof/uda-sdk",

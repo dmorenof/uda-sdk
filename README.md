@@ -99,6 +99,7 @@ try {
 ## Good to know
 
 - uDA does not publish a single OpenAPI document for this API: the contract was rebuilt from the per-endpoint specifications of its documentation (see NOTICE.md). Some answers are typed from documented examples.
+- Coming from 0.1.x: 0.2.0 replaces every operation (the old ones were deprecated by uDA) and renames the facade `PulseAPIPROSDK` to `PulseAPISDK`; see [CHANGELOG.md](CHANGELOG.md).
 - Versions `0.x` are first releases: the API of the SDK follows the contract, and a regenerated contract can rename classes. Pin a version.
 - The SDK has been checked against its contract (generation, static analysis, serialization of requests); it has not been run against the live service unless the section above says so. Use test credentials first.
 
