@@ -1,9 +1,9 @@
 {
-    "name": "dmorenof/uda-sdk",
+    "name": "sdk-generator/uda-sdk",
     "description": "Unofficial PHP SDK for the Urban Data Analytics (uDA) / Accumin Intelligence Pulse API (valuation, indicators, cadastre, comparables, mortgage pre-approval).",
     "type": "library",
     "license": "MIT",
-    "homepage": "https://github.com/dmorenof/uda-sdk",
+    "homepage": "https://github.com/sdk-generator/uda-sdk",
     "keywords": [
         "sdk",
         "api-client",
@@ -18,8 +18,11 @@
         }
     ],
     "require": {
-        "dmorenof/sdk-runtime": "^1.14.1",
+        "sdk-generator/sdk-runtime": "^1.15.0",
         "php": "^8.4"
+    },
+    "replace": {
+        "dmorenof/uda-sdk": "self.version"
     },
     "require-dev": {
         "phpunit/phpunit": "^11.5",

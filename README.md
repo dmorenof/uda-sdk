@@ -3,7 +3,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE.md)
 [![PHP 8.4+](https://img.shields.io/badge/PHP-8.4%2B-777bb4.svg)](composer.json)
 [![PHPStan level max](https://img.shields.io/badge/PHPStan-level%20max-brightgreen.svg)](phpstan.neon)
-[![Packagist](https://img.shields.io/packagist/v/dmorenof/uda-sdk.svg)](https://packagist.org/packages/dmorenof/uda-sdk)
+[![Packagist](https://img.shields.io/packagist/v/sdk-generator/uda-sdk.svg)](https://packagist.org/packages/sdk-generator/uda-sdk)
 
 **Accumin Intelligence (formerly Urban Data Analytics, uDA) real-estate valuation, indicators, cadastre and comparables from PHP.**
 
@@ -15,7 +15,7 @@ Valuations, market indicators, cadastral data, comparables, mortgage pre-approva
 
 - 17 operations of the current Pulse API: valuation v3, indicators, cadastral by reference and advanced, comparables (listings and transactions), mortgage pre-approval, access and refresh tokens, consumer applications, usage and limits.
 - Three ways to authenticate, as uDA documents them: access token (`BearerToken`), consumer id and secret to obtain it, or the master API key (`APIKeyHeader`).
-- **Generated from the contract, never edited by hand.** `src/` is produced from `contract/uda-pulse-api.json` by [sdk-generator](https://github.com/dmorenof/sdk-generator) on top of the shared [sdk-runtime](https://github.com/dmorenof/sdk-runtime): when the contract changes you regenerate, you do not patch.
+- **Generated from the contract, never edited by hand.** `src/` is produced from `contract/uda-pulse-api.json` by [sdk-generator](https://github.com/sdk-generator/sdk-generator) on top of the shared [sdk-runtime](https://github.com/sdk-generator/sdk-runtime): when the contract changes you regenerate, you do not patch.
 - **Typed end to end.** Requests are models whose fields are checked where you assign them (PHP 8.4 property hooks); answers are models (`ValuationResult`, `CadastralOutput`, `ComparablesResultsBasic`...); lists are typed collections.
 - **One way to fail.** An HTTP answer the contract does not declare as success is an `ApiException` that keeps the raw response and, when the API documents it, the decoded error as a model. Network failures keep their own type.
 - **Production controls included.** PSR-18 HTTP client (Guzzle by default), timeouts, retries with `Retry-After`, redirect policy, middleware and per-environment servers (PRO and PRE/UAT), all in one `Configuration` object.
@@ -25,7 +25,7 @@ Valuations, market indicators, cadastral data, comparables, mortgage pre-approva
 PHP 8.4 or later.
 
 ```bash
-composer require dmorenof/uda-sdk
+composer require sdk-generator/uda-sdk
 ```
 
 ## Quick start
@@ -107,7 +107,7 @@ try {
 
 - [Operations catalog](docs/OPERATIONS.md)
 - [Vendor documentation](https://docs.urbandataanalytics.com)
-- [sdk-runtime](https://github.com/dmorenof/sdk-runtime) (what every SDK shares) and [sdk-generator](https://github.com/dmorenof/sdk-generator)
+- [sdk-runtime](https://github.com/sdk-generator/sdk-runtime) (what every SDK shares) and [sdk-generator](https://github.com/sdk-generator/sdk-generator)
 - [CHANGELOG.md](CHANGELOG.md), [CONTRIBUTING.md](CONTRIBUTING.md), [SECURITY.md](SECURITY.md)
 
 ## License
