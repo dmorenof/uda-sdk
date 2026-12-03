@@ -7,16 +7,21 @@ namespace UdaSDK\DTOs\ComparableBasic;
 final class TypeNameDTO extends \Dmorenof\SdkRuntime\AnyOf
 {
     protected const array TYPES = [\UdaSDK\DTOs\NameDTOVariant1DTO::class, 'string', 'null'];
-    protected const array BRANCH_SCHEMAS = [
+    protected const array SELECTOR = [
         [
-            'kind' => 'object',
+            'json' => [
+                'object',
+            ],
         ],
         [
-            'kind' => 'string',
+            'json' => [
+                'string',
+            ],
         ],
         [
-            'kind' => 'null',
+            'json' => [
+                'null',
+            ],
         ],
     ];
-    protected const array SCHEMA_DEFINITIONS = [];
 }
