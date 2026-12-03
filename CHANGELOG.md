@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.2.1] — 2026-12-03
+
+New package name: `sdk-generator/uda-sdk`. The repository moved to the [sdk-generator](https://github.com/sdk-generator) organization; install it with `composer require sdk-generator/uda-sdk`. The package declares `replace: dmorenof/uda-sdk`, and `dmorenof/uda-sdk` is abandoned in favour of the new name. Requires `sdk-generator/sdk-runtime` `^1.15.0` (the new name of `dmorenof/sdk-runtime`). The namespace and the code are unchanged.
+
 ## [0.2.0] — 2026-12-02
 
 Breaking: the SDK now follows the current Pulse API (`/api/integration/...` and `/api/backoffice/...`) documented at docs.urbandataanalytics.com, instead of the older `openapi.json`, where every operation is deprecated. The contract is `contract/uda-pulse-api.json`, rebuilt from the documentation's per-endpoint specifications (see NOTICE.md); `contract/uda-openapi.json` and the classes generated from it are removed. 17 operations: valuation v3, indicators, cadastral by reference and advanced, comparables (listings and transactions), mortgage pre-approval, tokens, applications, usage. The facade is `PulseAPISDK` (it was `PulseAPIPROSDK`). Generated with sdk-generator 1.16.0 on sdk-runtime 1.14.2. Checked offline (generation, PHP syntax, mocked requests and answers); not run against the live service.
