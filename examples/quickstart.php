@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 require __DIR__ . '/../vendor/autoload.php';
 
-use Dmorenof\SdkRuntime\Security\SecurityCredentials;
+use SDKGenerator\Runtime\Security\SecurityCredentials;
 use UdaSDK\Api\Backoffice\V1\CreateToken;
 use UdaSDK\Api\Integration\V3\Valuation\Simple as Valuation;
 use UdaSDK\Configuration;

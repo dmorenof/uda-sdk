@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace UdaSDK\PathParams\Api\Backoffice\V1\Usage\ByInterval;
 
-final class ByEntity extends \Dmorenof\SdkRuntime\DTO
+final class ByEntity extends \SDKGenerator\Runtime\DTO
 {
     public const array REQUIRED_FIELDS = [
         'entity',

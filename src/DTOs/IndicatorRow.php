@@ -7,7 +7,7 @@ namespace UdaSDK\DTOs;
 /**
  * Inferred from the documented example; more output_* fields may appear.
  */
-final class IndicatorRow extends \Dmorenof\SdkRuntime\DTO
+final class IndicatorRow extends \SDKGenerator\Runtime\DTO
 {
     protected const string ADDITIONAL_PROPERTIES_TYPE = 'mixed';
     protected const bool ADDITIONAL_PROPERTIES_NULLABLE = false;

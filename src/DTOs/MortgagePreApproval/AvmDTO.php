@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace UdaSDK\DTOs\MortgagePreApproval;
 
-final class AvmDTO extends \Dmorenof\SdkRuntime\DTO
+final class AvmDTO extends \SDKGenerator\Runtime\DTO
 {
     public int $confidence_score;
     public float $sqm_p0;

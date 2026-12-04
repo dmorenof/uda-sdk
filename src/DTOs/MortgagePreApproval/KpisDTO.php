@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace UdaSDK\DTOs\MortgagePreApproval;
 
-final class KpisDTO extends \Dmorenof\SdkRuntime\DTO
+final class KpisDTO extends \SDKGenerator\Runtime\DTO
 {
     public ?float $liquidity_4q;
     public \UdaSDK\DTOs\AdminValues $output_price_10yoy;

@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace UdaSDK\GetParams\Api\Integration\V1\Comparables\Search;
 
-final class Transactions extends \Dmorenof\SdkRuntime\DTO
+final class Transactions extends \SDKGenerator\Runtime\DTO
 {
     public const array OPERATION_FIELDS = [
         'path' => [],

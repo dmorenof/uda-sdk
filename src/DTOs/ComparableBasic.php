@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace UdaSDK\DTOs;
 
-final class ComparableBasic extends \Dmorenof\SdkRuntime\DTO
+final class ComparableBasic extends \SDKGenerator\Runtime\DTO
 {
     protected const array VALIDATION = [
         'id' => [

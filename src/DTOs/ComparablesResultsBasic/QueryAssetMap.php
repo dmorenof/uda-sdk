@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace UdaSDK\DTOs\ComparablesResultsBasic;
 
-final class QueryAssetMap extends \Dmorenof\SdkRuntime\Map
+final class QueryAssetMap extends \SDKGenerator\Runtime\Map
 {
     protected const string VALUE_TYPE = 'mixed';
     protected const bool VALUE_NULLABLE = false;

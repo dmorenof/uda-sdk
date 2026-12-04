@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace UdaSDK\DTOs;
 
-final class ErrorDetail extends \Dmorenof\SdkRuntime\DTO
+final class ErrorDetail extends \SDKGenerator\Runtime\DTO
 {
     public const array REQUIRED_FIELDS = [
         'detail',

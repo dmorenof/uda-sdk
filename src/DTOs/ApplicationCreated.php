@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace UdaSDK\DTOs;
 
-final class ApplicationCreated extends \Dmorenof\SdkRuntime\DTO
+final class ApplicationCreated extends \SDKGenerator\Runtime\DTO
 {
     public string $consumer_id;
     public string $message;

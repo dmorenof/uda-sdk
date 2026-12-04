@@ -7,7 +7,7 @@ namespace UdaSDK\DTOs;
 /**
  * Inferred from the documented example.
  */
-final class MortgagePreApproval extends \Dmorenof\SdkRuntime\DTO
+final class MortgagePreApproval extends \SDKGenerator\Runtime\DTO
 {
     public \UdaSDK\DTOs\MortgagePreApproval\AvmDTO $avm;
     public \UdaSDK\DTOs\MortgagePreApproval\CeeDTO $cee;
