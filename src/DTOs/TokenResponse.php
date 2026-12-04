@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace UdaSDK\DTOs;
 
-final class TokenResponse extends \Dmorenof\SdkRuntime\DTO
+final class TokenResponse extends \SDKGenerator\Runtime\DTO
 {
     public string $access_token;
     public int $expires_in;

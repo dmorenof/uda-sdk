@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace UdaSDK\DTOs;
 
-final class CadastralAdvancedOutput extends \Dmorenof\SdkRuntime\DTO
+final class CadastralAdvancedOutput extends \SDKGenerator\Runtime\DTO
 {
     public const array REQUIRED_FIELDS = [
         'cadastral_reference',

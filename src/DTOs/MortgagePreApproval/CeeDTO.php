@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace UdaSDK\DTOs\MortgagePreApproval;
 
-final class CeeDTO extends \Dmorenof\SdkRuntime\DTO
+final class CeeDTO extends \SDKGenerator\Runtime\DTO
 {
     public ?string $consume_rating;
     public ?string $emissions_rating;

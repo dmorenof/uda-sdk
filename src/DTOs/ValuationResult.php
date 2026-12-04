@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace UdaSDK\DTOs;
 
-final class ValuationResult extends \Dmorenof\SdkRuntime\DTO
+final class ValuationResult extends \SDKGenerator\Runtime\DTO
 {
     public \UdaSDK\DTOs\ValuationResult\AssetMap $asset;
     public float $avm_value;

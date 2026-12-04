@@ -32,7 +32,7 @@ composer require sdk-generator/uda-sdk
 
 ```php
 <?php
-use Dmorenof\SdkRuntime\Security\SecurityCredentials;
+use SDKGenerator\Runtime\Security\SecurityCredentials;
 use UdaSDK\Api\Backoffice\V1\CreateToken;
 use UdaSDK\Api\Integration\V3\Valuation\Simple as Valuation;
 use UdaSDK\Configuration;
@@ -81,7 +81,7 @@ The same example is in [examples/quickstart.php](examples/quickstart.php). Every
 ## Handling errors
 
 ```php
-use Dmorenof\SdkRuntime\ApiException;
+use SDKGenerator\Runtime\ApiException;
 
 try {
     // ... any call from the quick start

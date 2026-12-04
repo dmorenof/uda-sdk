@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace UdaSDK\DTOs;
 
-final class Coordinates extends \Dmorenof\SdkRuntime\DTO
+final class Coordinates extends \SDKGenerator\Runtime\DTO
 {
     public ?\UdaSDK\Collections\FloatCollection $coordinates;
     public ?string $type;

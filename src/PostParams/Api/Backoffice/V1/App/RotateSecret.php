@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace UdaSDK\PostParams\Api\Backoffice\V1\App;
 
-final class RotateSecret extends \Dmorenof\SdkRuntime\DTO
+final class RotateSecret extends \SDKGenerator\Runtime\DTO
 {
     public const array REQUIRED_FIELDS = [
         'consumer_id',

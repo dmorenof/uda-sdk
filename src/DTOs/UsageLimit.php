@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace UdaSDK\DTOs;
 
-final class UsageLimit extends \Dmorenof\SdkRuntime\DTO
+final class UsageLimit extends \SDKGenerator\Runtime\DTO
 {
     public string $company;
     public float $duration_avg;

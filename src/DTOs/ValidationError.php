@@ -7,7 +7,7 @@ namespace UdaSDK\DTOs;
 /**
  * ValidationError
  */
-final class ValidationError extends \Dmorenof\SdkRuntime\DTO
+final class ValidationError extends \SDKGenerator\Runtime\DTO
 {
     public const array REQUIRED_FIELDS = [
         'loc',

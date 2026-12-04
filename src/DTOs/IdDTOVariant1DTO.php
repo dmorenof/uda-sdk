@@ -4,6 +4,6 @@ declare(strict_types=1);
 
 namespace UdaSDK\DTOs;
 
-final class IdDTOVariant1DTO extends \Dmorenof\SdkRuntime\DTO
+final class IdDTOVariant1DTO extends \SDKGenerator\Runtime\DTO
 {
 }

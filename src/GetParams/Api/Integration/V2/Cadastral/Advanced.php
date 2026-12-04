@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace UdaSDK\GetParams\Api\Integration\V2\Cadastral;
 
-final class Advanced extends \Dmorenof\SdkRuntime\DTO
+final class Advanced extends \SDKGenerator\Runtime\DTO
 {
     public const array REQUIRED_FIELDS = [
         'reference',

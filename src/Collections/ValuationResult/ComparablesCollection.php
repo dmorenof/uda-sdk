@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace UdaSDK\Collections\ValuationResult;
 
-/** @extends \Dmorenof\SdkRuntime\TypedArray<\UdaSDK\DTOs\ValuationResult\ComparablesMap> */
-final class ComparablesCollection extends \Dmorenof\SdkRuntime\TypedArray
+/** @extends \SDKGenerator\Runtime\TypedArray<\UdaSDK\DTOs\ValuationResult\ComparablesMap> */
+final class ComparablesCollection extends \SDKGenerator\Runtime\TypedArray
 {
     protected string $expected_type = \UdaSDK\DTOs\ValuationResult\ComparablesMap::class;
 }

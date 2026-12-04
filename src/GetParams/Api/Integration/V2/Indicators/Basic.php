@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace UdaSDK\GetParams\Api\Integration\V2\Indicators;
 
-final class Basic extends \Dmorenof\SdkRuntime\DTO
+final class Basic extends \SDKGenerator\Runtime\DTO
 {
     public const array OPERATION_FIELDS = [
         'path' => [],

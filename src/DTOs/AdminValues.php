@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace UdaSDK\DTOs;
 
-final class AdminValues extends \Dmorenof\SdkRuntime\DTO
+final class AdminValues extends \SDKGenerator\Runtime\DTO
 {
     public ?float $admin1_value;
     public ?float $admin3_value;
